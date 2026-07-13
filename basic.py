@@ -213,8 +213,55 @@ ronaldo.greet()
 ronaldo.train()
 ronaldo.sponsor_info()
 
+### self learn ###
 
+# 1 prevent another access to instance. 
+# 2 it's solution to instance who doesnt desirable to change. 
+# 3 It can be used even without being defined as a parameter.
+# 4 Because the method __new__ is programmed to check if it exists in memory and not just create it.
+# 5 because it's like a golobal variable, If one test changes it will affect the following tests.
 
+# 1 
+
+class Logger:
+    instence = None
+    def __new__(cls):
+        if cls.instence==None:
+            cls.instence=super().__new__(cls)
+        return cls.instence
+l1=Logger(1)
+l2=Logger(2)
+print(l1 is l2)
+
+# 2
+
+class AppSettings:
+    instence=None
+    theme="dark"
+    def __new__(cls):
+        if cls.instence==None:
+            cls.instence=super().__new__(cls)
+        return cls.instence
+app_one=AppSettings()
+app2=AppSettings()
+app_one.theme="light"
+print(app2.theme)
+
+# 3 
+
+class Counter:
+    instence=None
+    val=0
+    def __new__(cls):
+        if cls.instence==None:
+            cls.instence=super().__new__(cls)
+        return cls.instence
+cnt1=Counter()
+counter2=Counter()
+cnt1.val =cnt1.val+1
+counter2.val= counter2.val+1
+print(cnt1.val)
+print(counter2.val)
 
     
 
