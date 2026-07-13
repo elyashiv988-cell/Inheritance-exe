@@ -71,3 +71,50 @@ runner=Runner("Avi", "Kenya", "marathon")
 runner.greet()
 cyclist= Cyclist("Jan", "France", "road")
 cyclist.greet()
+
+# 5 
+
+class Athlete:
+    def __init__(self,name,age):
+        self.name=name
+        self.age=age
+    def warm_up(self):
+        print(f"{self.name} is warming up. ")
+class Gymnast(Athlete):
+    def __init__(self, name, age,apparatus):
+        super().__init__(name, age)
+        self.apparatus=apparatus
+    def compete(self):
+        print(f"{self.name} competes on the {self.apparatus}")
+class Swimmer(Athlete):
+    def __init__(self, name, age,stroke):
+        super().__init__(name, age)
+        self.stroke=stroke
+    def compete(self):
+        print(f"{self.name} competes in {self.stroke}")    
+ana=Gymnast("Ana", 19, "rings")
+ana.compete()
+ben=Swimmer("Ben", 21, "butterfly")
+ben.warm_up()
+ben=Swimmer("Ben", 21, "butterfly")
+ben.compete()
+
+# 6 
+
+class Athlete:
+    def __init__(self,name,age,years_active):
+        self.name=name
+        self.age=age
+        self.years_active=years_active
+    def experience(self):
+        print(f"{self.name} has been active for {self.years_active}")
+class TeamSportPlayer(Athlete):
+    def __init__(self, name, age, years_active,team_name):
+        super().__init__(name, age, years_active)
+        self.team_name=team_name
+    def team_info(self):
+        print(f"{self.name} plays for {self.team_name}")
+gal=TeamSportPlayer("Gal", 28, 10, "Maccabi")
+gal.experience()
+gal.team_info()
+
