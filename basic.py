@@ -118,3 +118,105 @@ gal=TeamSportPlayer("Gal", 28, 10, "Maccabi")
 gal.experience()
 gal.team_info()
 
+# 7 
+class Athlete:
+    def __init__(self,name,sport):
+        self.name=name
+        self.sport=sport
+        self.personal_best=None
+    def set_record(self,value):
+        self.personal_best=value 
+        print(f"New value: {value}")       
+    def has_record(self):    
+        return True if not self.personal_best==None else False
+class Sprinter(Athlete):
+    def __init__(self, name):
+        super().__init__(name,"100m Sprint")
+usain=Sprinter("Usain")
+print(usain.has_record())
+usain.set_record(10.8)
+print(usain.has_record())
+print(usain.personal_best)
+
+# 8
+
+class Athlete:
+    def __init__(self,name,age):
+        self.name=name
+        self.age=age
+        self.sessions_completed = 0
+    def train(self):
+        self.sessions_completed+=1
+    def sessions_needed(self,target):
+        return target - self.sessions_completed
+        
+class Triathlete(Athlete):
+    def __init__(self,name,age,discipline):
+        super().__init__(name,age)
+        self.discipline=discipline
+    def describe(self):
+        print(f"Triathlete {self.name}, age {self.age}, discipline: {self.discipline}")
+dan=Triathlete("Dan", 26, "cycling")
+dan.train()
+dan.train()
+dan.train()
+dan.train()
+dan.train()
+dan.sessions_needed(10)
+dan.describe()
+
+# 9
+
+class Athlete:
+    def __init__(self,name,age,position):
+        self.name=name
+        self.age=age
+        self.position=position
+    def player_card(self):
+        print(f"Name: {self.name}, age: {self.age}, position: {self.position}")
+class BasketballPlayer(Athlete):
+    def __init__(self, name, age, position,jersey_number):
+        super().__init__(name, age, position)
+        self.jersey_number=jersey_number
+    def full_profile(self):
+        self.player_card()
+        print(f"Jersey: #{self.jersey_number}")
+mia=BasketballPlayer("Mia", 24, "guard", 7)
+mia.full_profile()
+ori=BasketballPlayer("Ori", 18, "attak", 10)
+ori.full_profile()
+eli=BasketballPlayer("Eli", 24, "guard", 3)
+eli.full_profile()
+
+# 10
+
+class Person:
+    def __init__(self,name,age):
+        self.name=name
+        self.age=age
+    def greet(self):
+        print(f"Hi. I am {self.name}. ")
+class Athlete(Person):
+    def __init__(self, name, age,sport):
+        super().__init__(name, age)
+        self.sport=sport
+    def train(self):
+        print(f"{self.name} is training for {self.sport}")
+class ProfessiionalAthlete(Athlete):
+    def __init__(self, name, age, sport,sponsor):
+        super().__init__(name, age, sport)        
+        self.sponsor=sponsor
+    def sponsor_info(self):
+        print(f"{self.name} is sponsored by {self.sponsor}")
+ronaldo=ProfessiionalAthlete("Ronaldo", 39, "football", "Nike")
+ronaldo.greet()
+ronaldo.train()
+ronaldo.sponsor_info()
+
+
+
+
+    
+
+        
+
